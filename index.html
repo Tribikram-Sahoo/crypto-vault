@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoVault - Blockchain Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-cube"></i>
+                <h1>CryptoVault</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#dashboard" class="nav-link active">Dashboard</a></li>
+                    <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                    <li><a href="#converter" class="nav-link">Converter</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="refresh-btn" id="refreshBtn">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Overview -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="stat-info">
+                        <p class="stat-label">Portfolio Value</p>
+                        <h3 class="stat-value" id="portfolioValue">$0.00</h3>
+                        <span class="stat-change positive" id="portfolioChange">+0.00%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <p class="stat-label">24h Change</p>
+                        <h3 class="stat-value" id="totalChange">$0.00</h3>
+                        <span class="stat-change" id="totalChangePercent">0.00%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="stat-info">
+                        <p class="stat-label">Total Assets</p>
+                        <h3 class="stat-value" id="totalAssets">0</h3>
+                        <span class="stat-change neutral">Holdings</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="stat-info">
+                        <p class="stat-label">Best Performer</p>
+                        <h3 class="stat-value" id="bestPerformer">-</h3>
+                        <span class="stat-change" id="bestPerformerChange">0.00%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Dashboard -->
+    <section id="dashboard" class="dashboard-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Live Market Prices</h2>
+                <div class="market-selector">
+                    <button class="market-btn active" data-market="top">Top 10</button>
+                    <button class="market-btn" data-market="trending">Trending</button>
+                </div>
+            </div>
+            <div class="crypto-grid" id="cryptoGrid">
+                <!-- Crypto cards will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>My Portfolio</h2>
+                <button class="add-btn" id="addAssetBtn">
+                    <i class="fas fa-plus"></i> Add Asset
+                </button>
+            </div>
+            <div class="portfolio-content">
+                <div class="portfolio-chart">
+                    <canvas id="portfolioChart"></canvas>
+                </div>
+                <div class="portfolio-list" id="portfolioList">
+                    <!-- Portfolio items will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Converter Section -->
+    <section id="converter" class="converter-section">
+        <div class="container">
+            <h2>Crypto Converter</h2>
+            <div class="converter-card">
+                <div class="converter-input">
+                    <label>From</label>
+                    <div class="input-group">
+                        <input type="number" id="fromAmount" value="1" min="0" step="0.01">
+                        <select id="fromCrypto">
+                            <!-- Options will be loaded -->
+                        </select>
+                    </div>
+                </div>
+                <div class="converter-swap">
+                    <button id="swapBtn">
+                        <i class="fas fa-exchange-alt"></i>
+                    </button>
+                </div>
+                <div class="converter-input">
+                    <label>To</label>
+                    <div class="input-group">
+                        <input type="number" id="toAmount" value="0" readonly>
+                        <select id="toCrypto">
+                            <!-- Options will be loaded -->
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="conversion-rate" id="conversionRate">
+                1 BTC = 0 USD
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Asset Modal -->
+    <div class="modal" id="addAssetModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeAssetModal">&times;</span>
+            <h2>Add Asset to Portfolio</h2>
+            <form id="addAssetForm">
+                <div class="form-group">
+                    <label>Select Cryptocurrency *</label>
+                    <select id="assetSelect" required>
+                        <!-- Options will be loaded -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Amount *</label>
+                    <input type="number" id="assetAmount" step="0.00000001" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Purchase Price (USD) *</label>
+                    <input type="number" id="purchasePrice" step="0.01" min="0" required>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-plus"></i> Add to Portfolio
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader"></div>
+        <p>Loading market data...</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
